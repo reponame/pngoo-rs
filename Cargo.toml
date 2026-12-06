@@ -1,0 +1,31 @@
+[package]
+name = "pngoo-rs"
+version = "0.3.0"
+edition = "2024"
+description = "Fast parallel Rust port of PNGoo (imagequant + oxipng + egui)"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "pngoo_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pngoo-rs"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.38"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "tga", "tiff"] }
+imagequant = { version = "4.4", features = ["threads"] }
+png = "0.18"
+oxipng = { version = "10.2", default-features = false, features = ["parallel", "zopfli"] }
+rayon = "1.12"
+rfd = "0.18"
+arboard = "3.7"
+sys-locale = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
